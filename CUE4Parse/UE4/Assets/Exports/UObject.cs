@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Text;
+using CUE4Parse.GameTypes.Aion2.Objects;
 using CUE4Parse.MappingsProvider;
 using CUE4Parse.UE4.Assets.Exports.Component;
 using CUE4Parse.UE4.Assets.Objects;
@@ -353,7 +354,11 @@ public class UObject : AbstractPropertyHolder
 
         Struct? propMappings = null;
         if (struc is UScriptClass)
+        {
             Ar.Owner!.Mappings?.Types.TryGetValue(type, out propMappings);
+            if (Ar.Game == GAME_Aion2 && type is "StaticMesh" or "SkeletalMesh" or "BoneSocketTransform")
+                propMappings = FAion2MeshMappings.Resolve(Ar, type, propMappings);
+        }
         else
             propMappings = new SerializedStruct(Ar.Owner!.Mappings, struc);
 
