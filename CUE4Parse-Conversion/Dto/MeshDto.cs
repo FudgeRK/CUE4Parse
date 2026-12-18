@@ -82,6 +82,10 @@ public abstract class MeshDto<TVertex> : ObjectDto where TVertex : struct, IMesh
 
     protected MeshDto(USkinnedAsset mesh, ExportOptions options) : base(mesh)
     {
+        ArgumentNullException.ThrowIfNull(mesh.SkeletalMaterials, "Mesh has no skeletal materials");
+        ArgumentNullException.ThrowIfNull(mesh.ReferenceSkeleton, "Mesh has no reference skeleton");
+        ArgumentNullException.ThrowIfNull(mesh.Skeleton, "Mesh has no skeleton");
+
         Materials = new MeshMaterialDto[mesh.SkeletalMaterials.Length];
         for (var i = 0; i < Materials.Length; i++)
         {
